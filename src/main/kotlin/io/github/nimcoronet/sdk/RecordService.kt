@@ -33,6 +33,7 @@ public class RecordService(
         options: SendOptions = SendOptions(),
         listener: (RecordSubscriptionEvent) -> Unit,
     ): UnsubscribeFunc {
+        if (topic.isEmpty()) throw IllegalArgumentException("Missing topic.")
         return client.realtime.subscribe("$collectionIdOrName/$topic", options) { element ->
             val obj = element as? JsonObject ?: return@subscribe
             listener(RecordSubscriptionEvent.fromJson(obj))
@@ -40,7 +41,7 @@ public class RecordService(
     }
 
     public suspend fun unsubscribe(topic: String? = null) {
-        if (topic != null) {
+        if (!topic.isNullOrEmpty()) {
             client.realtime.unsubscribe("$collectionIdOrName/$topic")
         } else {
             client.realtime.unsubscribeByPrefix(collectionIdOrName)

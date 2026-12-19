@@ -150,7 +150,7 @@ CORONET_URL="http://127.0.0.1:$CORONET_PORT" \
 POCKETBASE_URL="http://127.0.0.1:$PB_PORT" \
 CORONET_ADMIN_EMAIL="$ADMIN_EMAIL" \
 CORONET_ADMIN_PASSWORD="$ADMIN_PASSWORD" \
-  ./gradlew test --tests '*RecordsAuthIntegrationTest*' --rerun-tasks --console=plain
+  ./gradlew test --tests '*IntegrationTest*' --rerun-tasks --console=plain
 RC=$?
 
 if [ "$RC" -ne 0 ]; then
